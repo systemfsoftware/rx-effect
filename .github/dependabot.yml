@@ -42,6 +42,7 @@ updates:
           - "oxlint"
           - "@oxlint/*"
           - "oxlint-tsgolint"
+          - "@oxlint-tsgolint/*"
           - "@effect/tsgo"
         update-types: ["minor", "patch"]
       oxlint-major:
@@ -49,6 +50,7 @@ updates:
           - "oxlint"
           - "@oxlint/*"
           - "oxlint-tsgolint"
+          - "@oxlint-tsgolint/*"
           - "@effect/tsgo"
         update-types: ["major"]
       effect-minor-patch:
@@ -98,6 +100,7 @@ updates:
           - "oxlint"
           - "@oxlint/*"
           - "oxlint-tsgolint"
+          - "@oxlint-tsgolint/*"
           - "@effect/*"
           - "effect"
           - "@commitlint/*"
@@ -111,6 +114,7 @@ updates:
           - "oxlint"
           - "@oxlint/*"
           - "oxlint-tsgolint"
+          - "@oxlint-tsgolint/*"
           - "@effect/tsgo"
           - "@commitlint/*"
           - "typescript"
