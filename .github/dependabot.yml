@@ -41,21 +41,29 @@ updates:
         patterns:
           - "oxlint"
           - "@oxlint/*"
+          - "oxlint-tsgolint"
+          - "@effect/tsgo"
         update-types: ["minor", "patch"]
       oxlint-major:
         patterns:
           - "oxlint"
           - "@oxlint/*"
+          - "oxlint-tsgolint"
+          - "@effect/tsgo"
         update-types: ["major"]
       effect-minor-patch:
         patterns:
           - "@effect/*"
           - "effect"
+        exclude-patterns:
+          - "@effect/tsgo"
         update-types: ["minor", "patch"]
       effect-major:
         patterns:
           - "@effect/*"
           - "effect"
+        exclude-patterns:
+          - "@effect/tsgo"
         update-types: ["major"]
       turborepo-minor-patch:
         patterns:
@@ -89,6 +97,7 @@ updates:
         exclude-patterns:
           - "oxlint"
           - "@oxlint/*"
+          - "oxlint-tsgolint"
           - "@effect/*"
           - "effect"
           - "@commitlint/*"
@@ -101,6 +110,8 @@ updates:
         exclude-patterns:
           - "oxlint"
           - "@oxlint/*"
+          - "oxlint-tsgolint"
+          - "@effect/tsgo"
           - "@commitlint/*"
           - "typescript"
           - "@types/node"

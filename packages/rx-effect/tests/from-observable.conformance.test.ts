@@ -14,22 +14,29 @@ const bridging = (source: Observable<number>): Stream.Stream<number, UnknownErro
   fromObservable((error) => new UnknownError(error))(source)
 
 const readingOne = (source: Observable<number>): Effect.Effect<void, UnknownError> =>
-  Stream.runDrain(bridging(source).pipe(Stream.take(1)))
+  bridging(source).pipe(Stream.take(1), Stream.runDrain)
 
 const endingInAFailure = (source: Observable<number>): Effect.Effect<void> =>
-  Effect.flatMap(
-    Effect.exit(Stream.runDrain(bridging(source))),
-    (exit) =>
+  bridging(source).pipe(
+    Stream.runDrain,
+    Effect.exit,
+    Effect.flatMap((exit) =>
       Exit.isFailure(exit) && Cause.hasFails(exit.cause)
         ? Effect.void
-        : Effect.die(new Error('the source failure never reached the reader as a typed failure')),
+        : Effect.die(new Error('the source failure never reached the reader as a typed failure'))
+    ),
   )
 
 const endingInCompletion = (source: Observable<number>): Effect.Effect<void> =>
-  Effect.flatMap(Effect.exit(Stream.runDrain(bridging(source))), (exit) =>
-    Exit.isSuccess(exit)
-      ? Effect.void
-      : Effect.die(new Error('the source completion never reached the reader')))
+  bridging(source).pipe(
+    Stream.runDrain,
+    Effect.exit,
+    Effect.flatMap((exit) =>
+      Exit.isSuccess(exit)
+        ? Effect.void
+        : Effect.die(new Error('the source completion never reached the reader'))
+    ),
+  )
 
 const stopsSearched = (report: Conformance.Report<never, never>): number =>
   Match.value(report).pipe(

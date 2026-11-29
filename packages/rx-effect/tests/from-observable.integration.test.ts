@@ -180,12 +180,14 @@ Feature('fromObservable — RxJS-to-Effect stream bridge')
             })
             return { observable, calls }
           })),
-        When('the consumer takes one element and the stream is collected')('values', (s) =>
-          collectValues(
+        When('the consumer takes one element and the stream is collected')(
+          'values',
+          (s) =>
             fromObservable(() => new UnknownError(new Error('unexpected')))(s.subject.observable).pipe(
               Stream.take(1),
+              collectValues,
             ),
-          )),
+        ),
         Then('the stream yields exactly one element and the underlying subscription is unsubscribed once')((
           s,
           expect,
@@ -211,12 +213,14 @@ Feature('fromObservable — RxJS-to-Effect stream bridge')
             })
             return { observable, calls }
           })),
-        When('the consumer takes three elements and the stream is collected')('values', (s) =>
-          collectValues(
+        When('the consumer takes three elements and the stream is collected')(
+          'values',
+          (s) =>
             fromObservable(() => new UnknownError(new Error('unexpected')))(s.subject.observable).pipe(
               Stream.take(3),
+              collectValues,
             ),
-          )),
+        ),
         Then('the stream yields the first three elements and unsubscribes once')((s, expect) =>
           expect({ values: s.values, calls: s.subject.calls }).toEqual({ values: [0, 1, 2], calls: [undefined] })
         ),
