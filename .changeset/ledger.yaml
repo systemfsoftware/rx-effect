@@ -1,0 +1,5 @@
+"@systemfsoftware/rx-effect@1.0.4":
+  dir: packages/rx-effect
+  intents:
+    - packages-from-npm
+    - pnpm-versioning
