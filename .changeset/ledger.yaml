@@ -3,3 +3,7 @@
   intents:
     - packages-from-npm
     - pnpm-versioning
+"@systemfsoftware/rx-effect@2.0.0":
+  dir: packages/rx-effect
+  intents:
+    - require-node-26
